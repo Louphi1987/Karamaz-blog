@@ -2,8 +2,8 @@
 title: "Aleksandra Trusova. La jeune fille qui repoussait les limites de la glace"
 description: "Un portrait de la Reine des quadruples, entre talent, ambition, maternité et retour sur la glace."
 date: "2026-12-25"
-image: "/images/aleksandra-trusova.webp"
-imageAlt: "Couverture du livre Ruska Rakieta de Dawid Franz, représentant une patineuse en robe rouge sur la glace, sous la pleine lune."
+image: "/images/aleksandra-trusova-panorama.webp"
+imageAlt: "Illustration panoramique générée avec l’IA, inspirée de la couverture de Ruska Rakieta : une patineuse en robe rouge sur la glace, devant un loup et la pleine lune."
 ---
 
 # Aleksandra Trusova. La jeune fille qui repoussait les limites de la glace
