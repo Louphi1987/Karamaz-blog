@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAllPosts, getPostBySlug } from "../../../lib/posts";
 import AdBanner from "../../../components/AdBanner";
 import ShareButtons from "../../../components/ShareButtons";
+import { PostMeta } from "../../../components/PostTeaser";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://blog.karamaz.eu";
 
@@ -45,22 +46,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function formatDate(dateString) {
-  if (!dateString) return "";
-
-  const date = new Date(dateString);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return new Intl.DateTimeFormat("fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  }).format(date);
-}
-
 export default async function PostPage({ params }) {
   const post = await getPostBySlug(params.slug);
 
@@ -69,48 +54,34 @@ export default async function PostPage({ params }) {
   }
 
   return (
-    <article className="article-page">
-      <nav className="back-nav" aria-label="Navigation article">
-        <Link href="/" className="back-link">
-          {"<- Retour au menu principal"}
-        </Link>
-      </nav>
+    <article className="article-view wrap">
+      <div className="article-shell">
+        <nav className="back-row" aria-label="Navigation dans les articles">
+          <Link href="/articles" className="back"><span aria-hidden="true">‹</span> Tous les articles</Link>
+        </nav>
 
-      <header className="post-header">
-        <h1 className="page-title">{post.title}</h1>
-        {post.date ? <time dateTime={post.date}>{formatDate(post.date)}</time> : null}
-      </header>
+        <header className="article-header">
+          <PostMeta post={post} />
+          <h1 className="page-title">{post.title}</h1>
+          {post.description ? <p className="standfirst">{post.description}</p> : null}
+        </header>
 
-      {post.image ? (
-        <figure className="post-figure">
-          <img src={post.image} alt={post.imageAlt || post.title} className="post-hero-image" />
-        </figure>
-      ) : null}
+        {post.image ? (
+          <figure className="article-photo">
+            <img className="post-hero-image" src={post.image} alt={post.imageAlt || post.title} />
+          </figure>
+        ) : null}
 
-      <AdBanner slot="3333333333" label="Publicite en debut d'article" />
-
-      <div
-        className="post-content"
-        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-      />
-      
-      <ShareButtons
-        title={post.title}
-        url={new URL(
-          `/posts/${post.slug}`,
-          siteUrl
-        ).toString()}
-      />
-      
-      <AdBanner
-        slot="4444444444"
-        label="Publicité en fin d’article"
-      />
-      <p className="post-back-bottom">
-        <Link href="/" className="back-link">
-          {"<- Retour a l'accueil"}
-        </Link>
-      </p>
+        <div className="reading">
+          <AdBanner slot="3333333333" label="Publicité en début d’article" />
+          <div className="post-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+          <ShareButtons title={post.title} url={new URL(`/posts/${post.slug}`, siteUrl).toString()} />
+          <AdBanner slot="4444444444" label="Publicité en fin d’article" />
+          <p className="post-back-bottom">
+            <Link href="/articles" className="back"><span aria-hidden="true">‹</span> Tous les articles</Link>
+          </p>
+        </div>
+      </div>
     </article>
   );
 }
