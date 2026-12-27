@@ -53,6 +53,10 @@ imageAlt: "Description image"
 ---
 ```
 
+## Publier ou modifier un article
+
+Ajoute un fichier `.md` dans `posts` ou modifie le fichier de l’article existant. Conserve son nom pour garder son adresse. La date détermine l’ordre de publication. À chaque déploiement, l’accueil présente automatiquement le plus récent et les deux suivants. La page `/articles` reprend tous les articles. Tu peux aussi ajouter `category` à l’en-tête Markdown, par exemple `category: "Portrait"`.
+
 ## Déploiement Vercel
 
 1. Pousser le dépôt sur GitHub.
