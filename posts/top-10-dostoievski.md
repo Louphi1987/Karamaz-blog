@@ -1,5 +1,6 @@
 ---
-title: "TOP 10 DOSTOÏEVSKI"
+title: "Top 10 Dostoïevski"
+category: "Classement"
 description: "Les romans choisis pour leurs passages les plus fabuleux."
 date: "2026-03-01"
 image: "/images/top-10-dostoievski.png"

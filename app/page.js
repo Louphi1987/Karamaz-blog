@@ -1,85 +1,48 @@
 import Link from "next/link";
 import { getAllPosts } from "../lib/posts";
 import AdBanner from "../components/AdBanner";
+import PostTeaser from "../components/PostTeaser";
 
 export const metadata = {
   title: "Accueil",
-  description: "Classements, critiques et conseils pour auteurs avec une experience de lecture premium."
+  description: "Classements, critiques et conseils pour les auteurs indépendants.",
+  alternates: { canonical: "/" }
 };
 
-function formatDate(dateString) {
-  if (!dateString) return "";
-
-  const date = new Date(dateString);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return new Intl.DateTimeFormat("fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  }).format(date);
-}
-
 export default function HomePage() {
-  const posts = getAllPosts();
+  const [lead, ...otherPosts] = getAllPosts();
+  const briefs = otherPosts.slice(0, 2);
 
   return (
-    <>
-      <section className="hero-cover">
-        <img
-          src="/images/couverture-karamaz.png"
-          alt="Bibliotheque chaleureuse et ambiance litteraire Karamaz"
-          className="hero-cover-image"
-        />
-        <div className="hero-overlay">
-          <p className="hero-kicker">Karamaz Blog</p>
-          <h1 className="page-title">Un salon litteraire premium pour lecteurs exigeants et auteurs independants</h1>
-          <p className="hero-copy">
-            Analyses de grandes oeuvres, selections marquantes et outils concrets pour structurer, publier et faire
-            rayonner tes projets d'ecriture.
-          </p>
-          <Link href="#articles" className="hero-cta">
-            Explorer les articles
-          </Link>
-        </div>
+    <div className="wrap">
+      <section className="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">Un salon littéraire premium pour lecteurs exigeants et auteurs indépendants</h1>
+        <p>
+          Analyses de grandes œuvres, sélections marquantes et outils concrets pour structurer,
+          publier et faire rayonner tes projets d’écriture.
+        </p>
       </section>
 
-      <AdBanner slot="1111111111" label="Publicite en haut de page" />
+      <AdBanner slot="1111111111" label="Publicité en haut de page" />
 
-      <section id="articles" className="articles-panel">
-        <h2 className="section-title">Derniers articles</h2>
-
-        {posts.length === 0 ? (
-          <p className="empty-state">Aucun article pour le moment.</p>
-        ) : (
-          <ul className="post-list">
-            {posts.map((post) => (
-              <li key={post.slug} className="post-item">
-                {post.image ? (
-                  <Link href={`/posts/${post.slug}`} className="post-thumb-link">
-                    <img src={post.image} alt={post.imageAlt || post.title} className="post-thumb" loading="lazy" />
-                  </Link>
-                ) : null}
-                <h3>
-                  <Link href={`/posts/${post.slug}`}>{post.title}</Link>
-                </h3>
-                {post.description ? <p>{post.description}</p> : null}
-                <div className="post-meta">
-                  {post.date ? <time dateTime={post.date}>{formatDate(post.date)}</time> : <span>Lecture</span>}
-                  <Link href={`/posts/${post.slug}`} className="read-link">
-                    Lire
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+      <section id="articles" className="news" aria-labelledby="news-title">
+        <h2 className="section-heading" id="news-title">Derniers articles</h2>
+        {lead ? (
+          <div className={briefs.length ? "front-page with-briefs" : "front-page"}>
+            <PostTeaser post={lead} featured />
+            {briefs.length ? (
+              <div className="briefs">
+                {briefs.map((post) => <PostTeaser key={post.slug} post={post} />)}
+              </div>
+            ) : null}
+          </div>
+        ) : <p>Aucun article pour le moment.</p>}
+        {otherPosts.length > briefs.length ? (
+          <Link className="text-link archive-link" href="/articles">Tous les articles</Link>
+        ) : null}
       </section>
 
-      <AdBanner slot="2222222222" label="Publicite en bas de page" />
-    </>
+      <AdBanner slot="2222222222" label="Publicité en bas de page" />
+    </div>
   );
 }

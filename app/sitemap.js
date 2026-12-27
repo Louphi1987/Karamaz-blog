@@ -1,11 +1,11 @@
-import { getAllPosts } from "../lib/posts";
+import { formatPostDate, getAllPosts } from "../lib/posts";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://blog.karamaz.eu";
 
 export default function sitemap() {
   const posts = getAllPosts().map((post) => ({
     url: new URL(`/posts/${post.slug}`, siteUrl).toString(),
-    lastModified: post.date ? new Date(post.date) : new Date()
+    lastModified: formatPostDate(post.date)?.iso
   }));
 
   return [
@@ -17,6 +17,7 @@ export default function sitemap() {
       url: new URL("/about", siteUrl).toString(),
       lastModified: new Date()
     },
+    { url: new URL("/articles", siteUrl).toString() },
     ...posts
   ];
 }

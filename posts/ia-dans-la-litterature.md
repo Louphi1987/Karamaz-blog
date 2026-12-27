@@ -1,5 +1,6 @@
 ---
 title: "L’IA dans la littérature"
+category: "Opinion"
 description: "Faut-il s’en réjouir ou s’en inquiéter ? Quel avenir pour les romans ?"
 date: "2026-10-17"
 image: "/images/ia-litterature.png"

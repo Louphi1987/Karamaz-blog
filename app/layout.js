@@ -1,9 +1,11 @@
 import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
+import SiteNav from "../components/SiteNav";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://blog.karamaz.eu";
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
+const description = "Blog littéraire premium autour des grandes œuvres et de l’édition indépendante.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -11,18 +13,11 @@ export const metadata = {
     default: "Karamaz Blog",
     template: "%s | Karamaz Blog"
   },
-  description: "Blog litteraire premium autour des grandes oeuvres et de l'edition independante.",
-  alternates: {
-    canonical: "/"
-  },
-
-  other: {
-    "google-adsense-account": adsenseClient
-  },
-
+  description,
+  other: adsenseClient ? { "google-adsense-account": adsenseClient } : {},
   openGraph: {
     title: "Karamaz Blog",
-    description: "Blog litteraire premium autour des grandes oeuvres et de l'edition independante.",
+    description,
     url: siteUrl,
     siteName: "Karamaz Blog",
     locale: "fr_FR",
@@ -31,47 +26,45 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Karamaz Blog",
-    description: "Blog litteraire premium autour des grandes oeuvres et de l'edition independante."
+    description
   }
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr-BE">
       <body>
-        <div className="site-shell">
-          <header className="site-header">
-            <div className="brand-row">
-              <Link href="/" className="brand-link" aria-label="Retour a l'accueil">
-                <img src="/logo-karamaz.png" alt="Logo Karamaz" className="brand-logo" />
-                <span className="brand-text">
-                  <span className="site-title">Karamaz</span>
-                  <span className="site-tagline">Lettres, editions et strategie d'auteur</span>
-                </span>
+        <a className="skip" href="#contenu">Aller au contenu</a>
+        <header>
+          <div className="masthead">
+            <div className="masthead-inner wrap">
+              <Link className="identity" href="/" aria-label="Karamaz, retour à l’accueil">
+                <img className="mast-logo" src="/logo-karamaz.png" alt="Karamaz" width="928" height="304" />
+                <span className="tagline">Lettres, éditions et stratégie d’auteur</span>
               </Link>
-              <nav className="site-nav" aria-label="Menu principal">
-                <Link href="/">Accueil</Link>
-                <Link href="/#articles">Articles</Link>
-                <Link href="/about">A propos</Link>
-              </nav>
+              <a className="platform" href="https://www.karamaz.eu/">La plateforme Karamaz</a>
             </div>
-          </header>
+          </div>
+          <SiteNav />
+        </header>
 
-          {adsenseClient ? (
-            <Script
-              async
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-              crossOrigin="anonymous"
-              strategy="afterInteractive"
-            />
-          ) : null}
+        {adsenseClient ? (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        ) : null}
 
-          <main>{children}</main>
+        <main id="contenu" tabIndex={-1}>{children}</main>
 
-          <footer className="site-footer">
-            <p>© {new Date().getFullYear()} Karamaz Blog</p>
-          </footer>
-        </div>
+        <footer className="site-footer">
+          <div className="wrap">
+            <span>© {new Date().getFullYear()} Karamaz</span>
+            <a href="https://www.karamaz.eu/">Karamaz.eu</a>
+          </div>
+        </footer>
       </body>
     </html>
   );
