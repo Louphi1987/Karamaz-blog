@@ -1,5 +1,6 @@
 ---
 title: "Aleksandra Trusova. La jeune fille qui repoussait les limites de la glace"
+category: "Portrait"
 description: "Un portrait de la Reine des quadruples, entre talent, ambition, maternité et retour sur la glace."
 date: "2026-12-25"
 image: "/images/aleksandra-trusova-panorama.webp"
